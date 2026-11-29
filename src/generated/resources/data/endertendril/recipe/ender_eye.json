@@ -1,6 +1,5 @@
 {
   "type": "minecraft:crafting_shapeless",
-  "category": "misc",
   "ingredients": [
     "endertendril:tendril_pearl",
     "minecraft:blaze_powder"

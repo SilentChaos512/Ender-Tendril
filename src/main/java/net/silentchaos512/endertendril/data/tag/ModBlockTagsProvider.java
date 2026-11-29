@@ -16,9 +16,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(ModTags.Blocks.ENDER_TENDRILS)
-                .add(ModBlocks.ENDER_TENDRIL.get())
-                .add(ModBlocks.ENDER_TENDRIL_PLANT.get())
-                .add(ModBlocks.FLOWERING_ENDER_TENDRIL.get());
+                .add(ModBlocks.ENDER_TENDRIL.getKey())
+                .add(ModBlocks.ENDER_TENDRIL_PLANT.getKey())
+                .add(ModBlocks.FLOWERING_ENDER_TENDRIL.getKey());
 
         tag(BlockTags.CLIMBABLE)
             .addTag(ModTags.Blocks.ENDER_TENDRILS);

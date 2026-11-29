@@ -39,7 +39,11 @@ public class ChestInjectorLootModifier extends LootModifier {
     );
 
     public ChestInjectorLootModifier(LootItemCondition[] conditions) {
-        super(conditions);
+        this(conditions, DEFAULT_PRIORITY);
+    }
+
+    public ChestInjectorLootModifier(LootItemCondition[] conditions, int priority) {
+        super(conditions, priority);
     }
 
     @Override
