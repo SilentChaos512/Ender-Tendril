@@ -26,6 +26,6 @@ public class InvertedEnderTendrilBlock extends Block {
     protected boolean canSurvive(BlockState state, LevelReader level, BlockPos pos) {
         BlockPos posBelow = pos.below();
         BlockState stateBelow = level.getBlockState(posBelow);
-        return stateBelow.is(Tags.Blocks.END_STONES) && stateBelow.isFaceSturdy(level, posBelow, Direction.UP);
+        return stateBelow.is(Tags.BlockItems.END_STONES.block()) && stateBelow.isFaceSturdy(level, posBelow, Direction.UP);
     }
 }

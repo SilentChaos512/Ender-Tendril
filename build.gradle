@@ -44,7 +44,7 @@ repositories {
     mavenLocal()
 }
 
-// Mojang ships Java 25 to end users in 26.1, so mods should target Java 25.
+// Mojang ships Java 25 to end users in 26.3, so mods should target Java 25.
 java.toolchain.languageVersion = JavaLanguageVersion.of(25)
 
 runs {

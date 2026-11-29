@@ -7,6 +7,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.minecraft.world.level.block.NetherVines;
 import net.minecraft.world.level.block.state.BlockState;
@@ -18,7 +19,6 @@ import net.silentchaos512.endertendril.setup.ModBlocks;
 import net.silentchaos512.endertendril.setup.ModTags;
 
 public class EnderTendrilTopBlock extends GrowingPlantHeadBlock {
-    public static final MapCodec<EnderTendrilTopBlock> CODEC = simpleCodec(EnderTendrilTopBlock::new);
     private static final VoxelShape SHAPE = Block.box(4.0D, 9.0D, 4.0D, 12.0D, 16.0D, 12.0D);
     private static final double GROWTH_CHANCE = 0.05;
 
@@ -27,7 +27,7 @@ public class EnderTendrilTopBlock extends GrowingPlantHeadBlock {
     }
 
     @Override
-    public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state, BonemealSource source) {
         return false;
     }
 
@@ -39,11 +39,6 @@ public class EnderTendrilTopBlock extends GrowingPlantHeadBlock {
     @Override
     protected boolean canGrowInto(BlockState state) {
         return NetherVines.isValidGrowthState(state);
-    }
-
-    @Override
-    protected MapCodec<? extends GrowingPlantHeadBlock> codec() {
-        return CODEC;
     }
 
     private double getGrowthChance() {

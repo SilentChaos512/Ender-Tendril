@@ -10,15 +10,15 @@ import net.silentchaos512.endertendril.setup.ModTags;
 
 public class ModBlockTagsProvider extends BlockTagsProvider {
     public ModBlockTagsProvider(GatherDataEvent event) {
-        super(event.getGenerator().getPackOutput(), event.getLookupProvider(), EnderTendrilMod.MOD_ID);
+        super(event.getGenerator().getPackOutput(), event.getWorldLookupProvider(), EnderTendrilMod.MOD_ID);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(ModTags.Blocks.ENDER_TENDRILS)
-                .add(ModBlocks.ENDER_TENDRIL.getKey())
-                .add(ModBlocks.ENDER_TENDRIL_PLANT.getKey())
-                .add(ModBlocks.FLOWERING_ENDER_TENDRIL.getKey());
+                .add(ModBlocks.ENDER_TENDRIL.key())
+                .add(ModBlocks.ENDER_TENDRIL_PLANT.key())
+                .add(ModBlocks.FLOWERING_ENDER_TENDRIL.key());
 
         tag(BlockTags.CLIMBABLE)
             .addTag(ModTags.Blocks.ENDER_TENDRILS);

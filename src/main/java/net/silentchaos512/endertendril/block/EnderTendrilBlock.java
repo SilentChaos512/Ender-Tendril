@@ -9,6 +9,7 @@ import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.LevelReader;
 import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.BonemealSource;
 import net.minecraft.world.level.block.GrowingPlantBodyBlock;
 import net.minecraft.world.level.block.GrowingPlantHeadBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -17,7 +18,6 @@ import net.silentchaos512.endertendril.setup.ModBlocks;
 import net.silentchaos512.endertendril.setup.ModTags;
 
 public class EnderTendrilBlock extends GrowingPlantBodyBlock {
-    public static final MapCodec<EnderTendrilBlock> CODEC = simpleCodec(EnderTendrilBlock::new);
     public static final VoxelShape SHAPE = Block.box(1.0D, 0.0D, 1.0D, 15.0D, 16.0D, 15.0D);
 
     public EnderTendrilBlock(Properties builder) {
@@ -25,7 +25,7 @@ public class EnderTendrilBlock extends GrowingPlantBodyBlock {
     }
 
     @Override
-    public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state) {
+    public boolean isBonemealSuccess(Level worldIn, RandomSource rand, BlockPos pos, BlockState state, BonemealSource source) {
         return false;
     }
 
@@ -40,11 +40,6 @@ public class EnderTendrilBlock extends GrowingPlantBodyBlock {
 
     private Block getFloweringPlant() {
         return ModBlocks.FLOWERING_ENDER_TENDRIL.get();
-    }
-
-    @Override
-    protected MapCodec<? extends GrowingPlantBodyBlock> codec() {
-        return CODEC;
     }
 
     @Override

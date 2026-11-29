@@ -14,18 +14,12 @@ import net.neoforged.neoforge.common.CommonHooks;
 import net.silentchaos512.endertendril.EnderTendrilConfig;
 
 public class FloweringEnderTendrilBlock extends EnderTendrilBlock {
-    public static final MapCodec<FloweringEnderTendrilBlock> CODEC = simpleCodec(FloweringEnderTendrilBlock::new);
     public static final IntegerProperty AGE = BlockStateProperties.AGE_15;
     public static final double GROWTH_CHANCE = 0.04;
 
     public FloweringEnderTendrilBlock(Properties builder) {
         super(builder);
         registerDefaultState(defaultBlockState().setValue(AGE, 0));
-    }
-
-    @Override
-    protected MapCodec<? extends GrowingPlantBodyBlock> codec() {
-        return CODEC;
     }
 
     private double getGrowthChance() {

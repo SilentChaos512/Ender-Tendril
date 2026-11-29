@@ -11,12 +11,12 @@ import net.silentchaos512.endertendril.setup.ModItems;
 
 public class ModItemTagsProvider extends TagsProvider<Item> {
     public ModItemTagsProvider(GatherDataEvent event) {
-        super(event.getGenerator().getPackOutput(), Registries.ITEM, event.getLookupProvider(), EnderTendrilMod.MOD_ID);
+        super(event.getGenerator().getPackOutput(), Registries.ITEM, event.getWorldLookupProvider(), EnderTendrilMod.MOD_ID);
     }
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
         tag(Tags.Items.ENDER_PEARLS)
-                .add(ModItems.TENDRIL_PEARL.getKey());
+                .add(ModItems.TENDRIL_PEARL.key());
     }
 }

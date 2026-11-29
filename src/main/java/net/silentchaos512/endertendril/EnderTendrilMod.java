@@ -28,7 +28,8 @@ public final class EnderTendrilMod {
     public EnderTendrilMod(IEventBus modEventBus, ModContainer modContainer) {
         Registration.register(modEventBus);
         modEventBus.addListener(DataGenerators::gatherData);
-        modContainer.registerConfig(ModConfig.Type.COMMON, EnderTendrilConfig.COMMON_SPEC);
+        modEventBus.addListener(DataGenerators::gatherRegistryEntries);
+        modContainer.registerConfig(ModConfig.Type.LOCAL, EnderTendrilConfig.COMMON_SPEC, MOD_ID + "-common.toml");
 
         if (FMLEnvironment.getDist() == Dist.CLIENT) {
             new EnderTendrilClient(modEventBus, modContainer);

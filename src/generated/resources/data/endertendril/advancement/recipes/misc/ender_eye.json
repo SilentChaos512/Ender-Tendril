@@ -13,7 +13,7 @@
     },
     "has_the_recipe": {
       "conditions": {
-        "recipe": "endertendril:ender_eye"
+        "recipes": "endertendril:ender_eye"
       },
       "trigger": "minecraft:recipe_unlocked"
     }

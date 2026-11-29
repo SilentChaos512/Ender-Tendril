@@ -3,6 +3,9 @@
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [26.3-1.8.0] - 2026-11-29
+- Ported to NeoForge 26.3
+
 ## [26.2-1.8.0] - 2026-11-28
 - Ported to NeoForge 26.2
 

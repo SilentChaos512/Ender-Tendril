@@ -1,16 +1,17 @@
 package net.silentchaos512.endertendril.data;
 
-import net.minecraft.core.HolderLookup;
+import net.minecraft.advancements.Advancement;
 import net.minecraft.data.recipes.RecipeCategory;
-import net.minecraft.data.recipes.RecipeOutput;
+import net.minecraft.data.worldgen.BootstrapContext;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.item.crafting.Recipe;
 import net.silentchaos512.endertendril.EnderTendrilMod;
 import net.silentchaos512.endertendril.setup.ModItems;
 import net.silentchaos512.lib.data.recipe.LibRecipeProvider;
 
 public class ModRecipesProvider extends LibRecipeProvider {
-    public ModRecipesProvider(HolderLookup.Provider registries, RecipeOutput recipeOutput) {
-        super(registries, recipeOutput, EnderTendrilMod.MOD_ID);
+    public ModRecipesProvider(BootstrapContext<Recipe<?>> recipeOutput, BootstrapContext<Advancement> advancementOutput) {
+        super(recipeOutput, advancementOutput, EnderTendrilMod.MOD_ID);
     }
 
     @Override

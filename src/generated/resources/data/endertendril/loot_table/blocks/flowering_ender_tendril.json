@@ -2,46 +2,40 @@
   "type": "minecraft:block",
   "pools": [
     {
-      "conditions": [
-        {
-          "block": "endertendril:flowering_ender_tendril",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "age": "15"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "endertendril:flowering_ender_tendril",
+        "state": {
+          "age": "15"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
           "name": "endertendril:tendril_pearl"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     },
     {
-      "conditions": [
-        {
-          "block": "endertendril:flowering_ender_tendril",
-          "condition": "minecraft:block_state_property",
-          "properties": {
-            "age": "15"
-          }
+      "condition": {
+        "type": "minecraft:match_block",
+        "blocks": "endertendril:flowering_ender_tendril",
+        "state": {
+          "age": "15"
         }
-      ],
+      },
       "entries": [
         {
           "type": "minecraft:item",
-          "conditions": [
-            {
-              "chance": 0.1,
-              "condition": "minecraft:random_chance"
-            }
-          ],
+          "condition": {
+            "type": "minecraft:random_chance",
+            "chance": 0.1
+          },
           "name": "endertendril:ender_tendril_seed"
         }
       ],
-      "rolls": 1.0
+      "rolls": 1
     }
   ],
   "random_sequence": "endertendril:blocks/flowering_ender_tendril"

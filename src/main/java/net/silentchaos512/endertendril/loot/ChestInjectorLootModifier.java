@@ -5,6 +5,7 @@ import com.google.common.collect.ImmutableMap;
 import com.mojang.serialization.MapCodec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.ObjectArrayList;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.storage.loot.BuiltInLootTables;
@@ -16,6 +17,7 @@ import net.silentchaos512.endertendril.setup.ModItems;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.Map;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 public class ChestInjectorLootModifier extends LootModifier {
@@ -38,12 +40,12 @@ public class ChestInjectorLootModifier extends LootModifier {
             )
     );
 
-    public ChestInjectorLootModifier(LootItemCondition[] conditions) {
-        this(conditions, DEFAULT_PRIORITY);
+    public ChestInjectorLootModifier() {
+        this(Optional.empty(), DEFAULT_PRIORITY);
     }
 
-    public ChestInjectorLootModifier(LootItemCondition[] conditions, int priority) {
-        super(conditions, priority);
+    public ChestInjectorLootModifier(Optional<Holder<LootItemCondition>> condition, int priority) {
+        super(condition, priority);
     }
 
     @Override
